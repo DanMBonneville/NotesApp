@@ -156,7 +156,6 @@ export default function App() {
       setAnswer(`Error: ${err.message}`);
     } finally {
       setAsking(false);
-      // Changes Claude made were written to the files; reload so the columns match.
       await load();
     }
   }
@@ -208,7 +207,7 @@ export default function App() {
 
       <section className="ask">
         <form onSubmit={ask}>
-          <label htmlFor="prompt">Ask Claude about your lists, or ask it to change them</label>
+          <label htmlFor="prompt">Help organize your todo</label>
           <textarea
             id="prompt"
             rows={3}
