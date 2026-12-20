@@ -1,0 +1,110 @@
+:root {
+  --bg: #fdfcfa;
+  --surface: #ffffff;
+  --line: #e2dfd8;
+  --text: #1f1e1b;
+  --muted: #6b6860;
+  --accent: #b4532a;
+  --danger: #a33a3a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161614;
+    --surface: #1d1d1a;
+    --line: #2d2c28;
+    --text: #ecebe6;
+    --muted: #9b988f;
+    --accent: #e08a5f;
+    --danger: #d86a6a;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* The photo is the .app background, at 50% opacity: a 50% page-colour layer sits over it. */
+.app {
+  min-height: 100vh;
+  padding: 24px 20px 48px;
+  background-image: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), url("/enhance.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* Keep the content at a readable width while the photo fills the whole screen. */
+.app > * { max-width: 1800px; margin-left: auto; margin-right: auto; }
+.top {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px;
+}
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; }
+.count { font-variant-numeric: tabular-nums; }
+.error { background: #f6e3e3; color: var(--danger); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+
+button {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
+}
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.danger { border-color: var(--danger); color: var(--danger); }
+button.icon { border: 0; background: none; color: var(--muted); padding: 0 6px; font-size: 16px; }
+input, textarea {
+  font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--text); width: 100%;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .columns { grid-template-columns: 1fr; } }
+.column { background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+
+ul.items { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 10px; }
+li .row { display: flex; align-items: flex-start; gap: 8px; }
+li .row input[type="checkbox"] { width: auto; flex: none; margin: 4px 0 0; }
+li .row button { flex: none; }
+li .row button.move { font-size: 12px; white-space: nowrap; color: var(--accent); }
+
+li .row button.toggle { font-size: 12px; padding: 0 4px; line-height: 1.45; }
+
+/* Double-click to edit. */
+span.editable { display: inline-block; min-width: 3em; cursor: text; }
+input.edit-input { flex: 1; min-width: 0; width: auto; padding: 2px 6px; }
+
+/* Drag-to-reorder handle and drop indicator. */
+.grip { cursor: grab; color: var(--muted); user-select: none; padding: 0 2px; flex: none; line-height: 1.45; }
+.grip:active { cursor: grabbing; }
+li.drop-above { box-shadow: inset 0 2px 0 var(--accent); }
+li.drop-below { box-shadow: inset 0 -2px 0 var(--accent); }
+table.pending tr.drop-above td { box-shadow: inset 0 2px 0 var(--accent); }
+table.pending tr.drop-below td { box-shadow: inset 0 -2px 0 var(--accent); }
+li .text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+li.done .text { color: var(--muted); text-decoration: line-through; }
+.app a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.app a:hover { text-decoration-thickness: 2px; }
+.app a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+li.done .text a { color: var(--muted); }
+.subs { margin: 4px 0 0 26px; display: flex; flex-direction: column; gap: 2px; }
+.sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.sub span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sub button { flex: none; }
+
+form.add { display: flex; gap: 6px; margin-top: 8px; }
+form.add.small input { font-size: 13px; padding: 4px 6px; }
+form.add.stack { flex-direction: column; }
+
+table.pending { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 14px; }
+table.pending th { text-align: left; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); padding: 4px; }
+table.pending td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+.ask { margin-top: 24px; background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.ask label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.ask form button { margin-top: 8px; }
+.answer { white-space: pre-wrap; margin: 12px 0 0; font: inherit; }
